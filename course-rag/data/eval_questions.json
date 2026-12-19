@@ -1,0 +1,194 @@
+[
+  {
+    "id": "q01",
+    "question": "什么是物理符号系统假设？",
+    "answerable": true,
+    "gold_doc": "symbolic-1",
+    "key_phrase": "物理符号系统假设",
+    "split": "dev"
+  },
+  {
+    "id": "q02",
+    "question": "思维链提示为什么能提升模型表现？",
+    "answerable": true,
+    "gold_doc": "llm-cot",
+    "key_phrase": "中间推理步骤",
+    "split": "dev"
+  },
+  {
+    "id": "q03",
+    "question": "RAG 最早由哪位学者系统提出？",
+    "answerable": true,
+    "gold_doc": "rag-origin",
+    "key_phrase": "Lewis",
+    "split": "dev"
+  },
+  {
+    "id": "q04",
+    "question": "大模型幻觉的来源分为哪四类？",
+    "answerable": true,
+    "gold_doc": "hallucination-causes",
+    "key_phrase": "数据、训练、推理和交互",
+    "split": "dev"
+  },
+  {
+    "id": "q05",
+    "question": "GPT-6 的参数量是多少？",
+    "answerable": false,
+    "gold_doc": null,
+    "key_phrase": null,
+    "split": "dev"
+  },
+  {
+    "id": "q06",
+    "question": "RAG 系统在 GPU 上训练需要多少小时？",
+    "answerable": false,
+    "gold_doc": null,
+    "key_phrase": null,
+    "split": "dev"
+  },
+  {
+    "id": "q07",
+    "question": "知识图谱用什么形式表示事实？",
+    "answerable": true,
+    "gold_doc": "knowledge-graph",
+    "key_phrase": "实体—关系—实体",
+    "split": "test"
+  },
+  {
+    "id": "q08",
+    "question": "神经网络为什么较难解释？",
+    "answerable": true,
+    "gold_doc": "neural-1",
+    "key_phrase": "较难解释",
+    "split": "test"
+  },
+  {
+    "id": "q09",
+    "question": "自洽性方法如何降低单次生成的偶然错误？",
+    "answerable": true,
+    "gold_doc": "llm-self-consistency",
+    "key_phrase": "多数一致性",
+    "split": "test"
+  },
+  {
+    "id": "q10",
+    "question": "ReAct 的核心做法是什么？",
+    "answerable": true,
+    "gold_doc": "llm-react",
+    "key_phrase": "推理和行动交替",
+    "split": "test"
+  },
+  {
+    "id": "q11",
+    "question": "思维之树怎样组织推理过程？",
+    "answerable": true,
+    "gold_doc": "llm-tot",
+    "key_phrase": "搜索树",
+    "split": "test"
+  },
+  {
+    "id": "q12",
+    "question": "一个典型的 RAG 系统包含哪些步骤？",
+    "answerable": true,
+    "gold_doc": "rag-pipeline",
+    "key_phrase": "文档切分",
+    "split": "test"
+  },
+  {
+    "id": "q13",
+    "question": "BM25 检索有什么优点？",
+    "answerable": true,
+    "gold_doc": "retrieval-bm25",
+    "key_phrase": "训练成本低",
+    "split": "test"
+  },
+  {
+    "id": "q14",
+    "question": "倒数排名融合 RRF 如何计算综合得分？",
+    "answerable": true,
+    "gold_doc": "retrieval-rrf",
+    "key_phrase": "排名",
+    "split": "test"
+  },
+  {
+    "id": "q15",
+    "question": "查询改写引入错误信息会有什么后果？",
+    "answerable": true,
+    "gold_doc": "query-rewrite",
+    "key_phrase": "错误信息",
+    "split": "test"
+  },
+  {
+    "id": "q16",
+    "question": "重排阶段为什么常采用两阶段结构？",
+    "answerable": true,
+    "gold_doc": "rerank",
+    "key_phrase": "效率和准确率",
+    "split": "test"
+  },
+  {
+    "id": "q17",
+    "question": "GraphRAG 适合回答哪类问题？",
+    "answerable": true,
+    "gold_doc": "graphrag",
+    "key_phrase": "全局性问题",
+    "split": "test"
+  },
+  {
+    "id": "q18",
+    "question": "Self-RAG 的反思标记用来判断什么？",
+    "answerable": true,
+    "gold_doc": "self-rag",
+    "key_phrase": "是否需要检索",
+    "split": "test"
+  },
+  {
+    "id": "q19",
+    "question": "CRAG 在什么情况下会触发进一步搜索？",
+    "answerable": true,
+    "gold_doc": "crag",
+    "key_phrase": "结果不可靠",
+    "split": "test"
+  },
+  {
+    "id": "q20",
+    "question": "RAG 评测通常考察哪些环节？",
+    "answerable": true,
+    "gold_doc": "rag-evaluation",
+    "key_phrase": "检索和生成",
+    "split": "test"
+  },
+  {
+    "id": "q21",
+    "question": "BM25 的超参数 k1 通常设成多少？",
+    "answerable": false,
+    "gold_doc": null,
+    "key_phrase": null,
+    "split": "test"
+  },
+  {
+    "id": "q22",
+    "question": "GraphRAG 支持哪些图数据库？",
+    "answerable": false,
+    "gold_doc": null,
+    "key_phrase": null,
+    "split": "test"
+  },
+  {
+    "id": "q23",
+    "question": "ReAct 支持哪些编程语言？",
+    "answerable": false,
+    "gold_doc": null,
+    "key_phrase": null,
+    "split": "test"
+  },
+  {
+    "id": "q24",
+    "question": "Self-RAG 的作者获得过哪些奖项？",
+    "answerable": false,
+    "gold_doc": null,
+    "key_phrase": null,
+    "split": "test"
+  }
+]

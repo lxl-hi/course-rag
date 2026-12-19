@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>检索增强问答与证据门控</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">RAG</span>
+          <div>
+            <div class="brand-title">检索增强问答</div>
+            <div class="brand-subtitle">Retrieval-Augmented QA</div>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span class="status-dot"></span>
+          本地知识库 · 双索引检索
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">文本检索与证据问答</div>
+            <h1>检索增强问答演示</h1>
+            <p class="hero-lead">
+              输入问题后，系统使用 BM25 与 TF-IDF 检索本地知识库，
+              并依据证据覆盖度返回答案、引用或拒答结果。
+            </p>
+            <div class="stat-row">
+              <div class="stat">
+                <strong>{{ document_count }}</strong>
+                <span>条知识片段</span>
+              </div>
+              <div class="stat">
+                <strong>3</strong>
+                <span>个候选证据</span>
+              </div>
+              <div class="stat">
+                <strong>0.52</strong>
+                <span>证据阈值</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="query-panel">
+            <div class="panel-label">输入问题</div>
+            <form action="/" method="get">
+              <textarea
+                name="q"
+                rows="3"
+                placeholder="例如：RAG 是如何利用外部知识的？"
+                aria-label="输入问题"
+              >{{ query }}</textarea>
+              <button type="submit">检索并回答</button>
+            </form>
+            <div class="examples">
+              <span>试试：</span>
+              {% for example in examples %}
+              <a href="/?q={{ example|urlencode }}">{{ example }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+
+        {% if result %}
+        <section class="result-area">
+          <div class="status-row">
+            {% if result.answered %}
+            <div class="status-pill answer">
+              <span class="pulse"></span>
+              已回答 · 证据充分
+            </div>
+            {% else %}
+            <div class="status-pill refusal">
+              <span class="pulse"></span>
+              已拒答 · 证据不足
+            </div>
+            {% endif %}
+            <div class="query-echo">“{{ result.query }}”</div>
+          </div>
+
+          <div class="answer-grid">
+            <article class="answer-card {% if not result.answered %}is-refusal{% endif %}">
+              <div class="card-heading">
+                <span class="label">系统回答</span>
+                <span class="mode-label">句子抽取 · 附引用</span>
+              </div>
+              <div class="answer-text">
+                {{ result.answer }}{% if result.answered %} <sup>[1]</sup>{% endif %}
+              </div>
+              <div class="confidence-block">
+                <div class="confidence-head">
+                  <span>证据置信度</span>
+                  <strong>{{ (result.confidence * 100)|round(0)|int }}%</strong>
+                </div>
+                <div class="confidence-track">
+                  <div
+                    class="confidence-fill {% if not result.answered %}low{% endif %}"
+                    style="width: {{ (result.confidence * 100)|round(0)|int }}%"
+                  ></div>
+                  <div class="threshold-marker" style="left: {{ (result.threshold * 100)|round(0)|int }}%"></div>
+                </div>
+                <div class="confidence-foot">
+                  <span>阈值 {{ result.threshold }}</span>
+                  <span>综合查询覆盖率与检索得分</span>
+                </div>
+              </div>
+            </article>
+
+            <aside class="evidence-side">
+              <div class="side-label">证据判定</div>
+              <div class="reason-box">
+                <div class="reason-icon">{% if result.answered %}✓{% else %}?{% endif %}</div>
+                <div>
+                  <strong>{% if result.answered %}证据覆盖度达到阈值{% else %}证据覆盖度低于阈值{% endif %}</strong>
+                  <p>
+                    {% if result.answered %}
+                    系统从候选段落中选择最相关的一句作为答案，并保留引用。
+                    {% else %}
+                    系统不生成结论。这样可以减少“看起来合理但没有依据”的回答。
+                    {% endif %}
+                  </p>
+                </div>
+              </div>
+              <div class="metrics-mini">
+                <div>
+                  <span>候选数量</span>
+                  <strong>{{ result.citations|length }}</strong>
+                </div>
+                <div>
+                  <span>采用文档</span>
+                  <strong>{% if result.answered %}1{% else %}0{% endif %}</strong>
+                </div>
+                <div>
+                  <span>阈值</span>
+                  <strong>{{ result.threshold }}</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <div class="citations">
+            <div class="section-heading">
+              <div>
+                <div class="side-label">检索证据</div>
+                <h2>候选段落</h2>
+              </div>
+              <span class="section-note">按混合检索得分排序</span>
+            </div>
+            {% for item in result.citations %}
+            <article class="evidence-card {% if loop.first and result.answered %}is-used{% endif %}">
+              <div class="evidence-index">{{ loop.index }}</div>
+              <div class="evidence-body">
+                <div class="evidence-topline">
+                  <h3>{{ item.document.title }}</h3>
+                  {% if loop.first and result.answered %}
+                  <span class="used-badge">已采用</span>
+                  {% endif %}
+                </div>
+                <p>{{ item.document.text }}</p>
+                <div class="evidence-meta">
+                  <span>文档 ID：{{ item.document.id }}</span>
+                  <span>相关度 {{ (item.normalized_score * 100)|round(0)|int }}%</span>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+        {% else %}
+        <section class="empty-state">
+          <div class="empty-grid">
+            <div>
+              <div class="side-label">系统流程</div>
+              <h2>四步完成一次有证据的回答</h2>
+              <ol class="steps">
+                <li><strong>检索</strong><span>BM25 与 TF-IDF 召回相关段落</span></li>
+                <li><strong>融合</strong><span>用倒数排名融合合并两个排序</span></li>
+                <li><strong>校准</strong><span>计算查询覆盖度与证据置信度</span></li>
+                <li><strong>回答</strong><span>超过阈值才抽取句子，否则拒答</span></li>
+              </ol>
+            </div>
+            <div class="quote-box">
+              <div class="quote-mark">i</div>
+              <p>页面会保留候选段落、置信度和阈值位置，便于检查每次回答的依据。</p>
+              <span>—— 实现说明</span>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+      </main>
+
+      <footer>
+        <span>RAG 检索增强问答演示</span>
+        <span>仅用于技术演示，不适合医疗、法律等高风险决策</span>
+      </footer>
+    </div>
+  </body>
+</html>

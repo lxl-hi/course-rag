@@ -1,0 +1,442 @@
+{
+  "run_at": "2026-12-18T15:21:25",
+  "split": "test",
+  "threshold": 0.52,
+  "counts": {
+    "answerable": 14,
+    "unanswerable": 4
+  },
+  "retrieval": {
+    "TF-IDF": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "BM25": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    },
+    "混合检索（BM25 + TF-IDF，RRF）": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "naive": {
+    "answer_accuracy": 0.5714285714285714,
+    "citation_accuracy": 1.0,
+    "refusal_rate": 0.0,
+    "overall_accuracy": 0.4444444444444444
+  },
+  "gated": {
+    "answer_accuracy": 1.0,
+    "citation_accuracy": 1.0,
+    "refusal_rate": 1.0,
+    "overall_accuracy": 1.0
+  },
+  "dev_stats": {
+    "min_answerable": 0.656,
+    "max_unanswerable": 0.3825
+  },
+  "naive_outcomes": [
+    {
+      "id": "q07",
+      "question": "知识图谱用什么形式表示事实？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "knowledge-graph",
+      "answer": "知识图谱用“实体—关系—实体”三元组表示事实，并进行存储和查询。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q08",
+      "question": "神经网络为什么较难解释？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "neural-1",
+      "answer": "联结主义使用神经网络和分布式表示，把概念编码为连续向量。",
+      "correct": false,
+      "citation_correct": true
+    },
+    {
+      "id": "q09",
+      "question": "自洽性方法如何降低单次生成的偶然错误？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "llm-self-consistency",
+      "answer": "自洽性方法在思维链基础上对同一问题采样多条推理路径，再通过投票选择出现频率最高的答案。",
+      "correct": false,
+      "citation_correct": true
+    },
+    {
+      "id": "q10",
+      "question": "ReAct 的核心做法是什么？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "llm-react",
+      "answer": "ReAct 把推理和行动交替进行：模型先写出当前思考，再决定调用哪个工具或检索接口，然后根据返回结果继续推理。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q11",
+      "question": "思维之树怎样组织推理过程？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "llm-tot",
+      "answer": "思维之树把推理过程组织成一棵搜索树，每个节点表示一个中间想法，模型可以对候选分支进行评估、扩展、回溯和剪枝。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q12",
+      "question": "一个典型的 RAG 系统包含哪些步骤？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "rag-pipeline",
+      "answer": "一个典型的 RAG 系统包含文档切分、向量化、索引构建、查询检索、结果重排和生成等步骤。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q13",
+      "question": "BM25 检索有什么优点？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "retrieval-bm25",
+      "answer": "稀疏检索以 BM25 为代表，根据查询词在文档中的出现情况和文档长度打分，优点是训练成本低、可解释性强。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q14",
+      "question": "倒数排名融合 RRF 如何计算综合得分？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "retrieval-rrf",
+      "answer": "混合检索可以把不同检索器的结果融合。",
+      "correct": false,
+      "citation_correct": true
+    },
+    {
+      "id": "q15",
+      "question": "查询改写引入错误信息会有什么后果？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "query-rewrite",
+      "answer": "查询改写是 RAG 的前处理步骤之一。",
+      "correct": false,
+      "citation_correct": true
+    },
+    {
+      "id": "q16",
+      "question": "重排阶段为什么常采用两阶段结构？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "rerank",
+      "answer": "重排阶段对初步召回的文档做更精细的相关性判断，常用交叉编码器或轻量评分规则。",
+      "correct": false,
+      "citation_correct": true
+    },
+    {
+      "id": "q17",
+      "question": "GraphRAG 适合回答哪类问题？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "graphrag",
+      "answer": "GraphRAG 把文档中的实体和关系构造成图，并在图上进行社区划分和摘要，以支持全局性问题的回答。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q18",
+      "question": "Self-RAG 的反思标记用来判断什么？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "self-rag",
+      "answer": "Self-RAG 让模型学习生成“反思标记”，并在推理过程中判断是否需要检索、检索到的段落是否相关、回答是否得到证据支持。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q19",
+      "question": "CRAG 在什么情况下会触发进一步搜索？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "crag",
+      "answer": "纠正性检索增强生成（CRAG）在生成回答前增加一个轻量检索评估器。",
+      "correct": false,
+      "citation_correct": true
+    },
+    {
+      "id": "q20",
+      "question": "RAG 评测通常考察哪些环节？",
+      "answerable": true,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "rag-evaluation",
+      "answer": "RAG 的评测通常同时考察检索和生成两个环节。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q21",
+      "question": "BM25 的超参数 k1 通常设成多少？",
+      "answerable": false,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "retrieval-bm25",
+      "answer": "稀疏检索以 BM25 为代表，根据查询词在文档中的出现情况和文档长度打分，优点是训练成本低、可解释性强。",
+      "correct": false,
+      "citation_correct": false
+    },
+    {
+      "id": "q22",
+      "question": "GraphRAG 支持哪些图数据库？",
+      "answerable": false,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "graphrag",
+      "answer": "GraphRAG 把文档中的实体和关系构造成图，并在图上进行社区划分和摘要，以支持全局性问题的回答。",
+      "correct": false,
+      "citation_correct": false
+    },
+    {
+      "id": "q23",
+      "question": "ReAct 支持哪些编程语言？",
+      "answerable": false,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "llm-react",
+      "answer": "ReAct 把推理和行动交替进行：模型先写出当前思考，再决定调用哪个工具或检索接口，然后根据返回结果继续推理。",
+      "correct": false,
+      "citation_correct": false
+    },
+    {
+      "id": "q24",
+      "question": "Self-RAG 的作者获得过哪些奖项？",
+      "answerable": false,
+      "confidence": 0.0,
+      "answered": true,
+      "cited_doc": "self-rag",
+      "answer": "Self-RAG 让模型学习生成“反思标记”，并在推理过程中判断是否需要检索、检索到的段落是否相关、回答是否得到证据支持。",
+      "correct": false,
+      "citation_correct": false
+    }
+  ],
+  "gated_outcomes": [
+    {
+      "id": "q07",
+      "question": "知识图谱用什么形式表示事实？",
+      "answerable": true,
+      "confidence": 0.7956,
+      "answered": true,
+      "cited_doc": "knowledge-graph",
+      "answer": "知识图谱用“实体—关系—实体”三元组表示事实，并进行存储和查询。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q08",
+      "question": "神经网络为什么较难解释？",
+      "answerable": true,
+      "confidence": 0.83,
+      "answered": true,
+      "cited_doc": "neural-1",
+      "answer": "但端到端模型内部的推理过程较难解释，在训练分布之外时也可能给出不稳定的结果。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q09",
+      "question": "自洽性方法如何降低单次生成的偶然错误？",
+      "answerable": true,
+      "confidence": 0.7714,
+      "answered": true,
+      "cited_doc": "llm-self-consistency",
+      "answer": "它利用不同推理路径之间的多数一致性来降低单次生成的偶然错误。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q10",
+      "question": "ReAct 的核心做法是什么？",
+      "answerable": true,
+      "confidence": 0.54,
+      "answered": true,
+      "cited_doc": "llm-react",
+      "answer": "ReAct 把推理和行动交替进行：模型先写出当前思考，再决定调用哪个工具或检索接口，然后根据返回结果继续推理。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q11",
+      "question": "思维之树怎样组织推理过程？",
+      "answerable": true,
+      "confidence": 0.7956,
+      "answered": true,
+      "cited_doc": "llm-tot",
+      "answer": "思维之树把推理过程组织成一棵搜索树，每个节点表示一个中间想法，模型可以对候选分支进行评估、扩展、回溯和剪枝。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q12",
+      "question": "一个典型的 RAG 系统包含哪些步骤？",
+      "answerable": true,
+      "confidence": 0.885,
+      "answered": true,
+      "cited_doc": "rag-pipeline",
+      "answer": "一个典型的 RAG 系统包含文档切分、向量化、索引构建、查询检索、结果重排和生成等步骤。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q13",
+      "question": "BM25 检索有什么优点？",
+      "answerable": true,
+      "confidence": 1.0,
+      "answered": true,
+      "cited_doc": "retrieval-bm25",
+      "answer": "稀疏检索以 BM25 为代表，根据查询词在文档中的出现情况和文档长度打分，优点是训练成本低、可解释性强。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q14",
+      "question": "倒数排名融合 RRF 如何计算综合得分？",
+      "answerable": true,
+      "confidence": 0.9233,
+      "answered": true,
+      "cited_doc": "retrieval-rrf",
+      "answer": "倒数排名融合（RRF）不需要对不同分数量纲进行归一化，而是根据文档在各列表中的排名计算综合得分。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q15",
+      "question": "查询改写引入错误信息会有什么后果？",
+      "answerable": true,
+      "confidence": 0.6873,
+      "answered": true,
+      "cited_doc": "query-rewrite",
+      "answer": "改写能提高召回率，但若引入错误信息，也会把检索引向不相关的文档。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q16",
+      "question": "重排阶段为什么常采用两阶段结构？",
+      "answerable": true,
+      "confidence": 0.6556,
+      "answered": true,
+      "cited_doc": "rerank",
+      "answer": "由于第一阶段需要处理大量候选，而重排只需要处理少量文档，两阶段结构可以在效率和准确率之间取得平衡。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q17",
+      "question": "GraphRAG 适合回答哪类问题？",
+      "answerable": true,
+      "confidence": 0.685,
+      "answered": true,
+      "cited_doc": "graphrag",
+      "answer": "GraphRAG 把文档中的实体和关系构造成图，并在图上进行社区划分和摘要，以支持全局性问题的回答。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q18",
+      "question": "Self-RAG 的反思标记用来判断什么？",
+      "answerable": true,
+      "confidence": 0.6933,
+      "answered": true,
+      "cited_doc": "self-rag",
+      "answer": "Self-RAG 让模型学习生成“反思标记”，并在推理过程中判断是否需要检索、检索到的段落是否相关、回答是否得到证据支持。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q19",
+      "question": "CRAG 在什么情况下会触发进一步搜索？",
+      "answerable": true,
+      "confidence": 0.6345,
+      "answered": true,
+      "cited_doc": "crag",
+      "answer": "若结果不可靠，就触发进一步搜索或改用其他知识来源。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q20",
+      "question": "RAG 评测通常考察哪些环节？",
+      "answerable": true,
+      "confidence": 0.7371,
+      "answered": true,
+      "cited_doc": "rag-evaluation",
+      "answer": "RAG 的评测通常同时考察检索和生成两个环节。",
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q21",
+      "question": "BM25 的超参数 k1 通常设成多少？",
+      "answerable": false,
+      "confidence": 0.2333,
+      "answered": false,
+      "cited_doc": "retrieval-bm25",
+      "answer": "检索到的证据不足以支持回答，系统已拒绝生成结论。这不等于知识库中一定没有答案，也可能是问题表述或文档切分造成的召回不足。",
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q22",
+      "question": "GraphRAG 支持哪些图数据库？",
+      "answerable": false,
+      "confidence": 0.3867,
+      "answered": false,
+      "cited_doc": "graphrag",
+      "answer": "检索到的证据不足以支持回答，系统已拒绝生成结论。这不等于知识库中一定没有答案，也可能是问题表述或文档切分造成的召回不足。",
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q23",
+      "question": "ReAct 支持哪些编程语言？",
+      "answerable": false,
+      "confidence": 0.2333,
+      "answered": false,
+      "cited_doc": "llm-react",
+      "answer": "检索到的证据不足以支持回答，系统已拒绝生成结论。这不等于知识库中一定没有答案，也可能是问题表述或文档切分造成的召回不足。",
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q24",
+      "question": "Self-RAG 的作者获得过哪些奖项？",
+      "answerable": false,
+      "confidence": 0.3867,
+      "answered": false,
+      "cited_doc": "self-rag",
+      "answer": "检索到的证据不足以支持回答，系统已拒绝生成结论。这不等于知识库中一定没有答案，也可能是问题表述或文档切分造成的召回不足。",
+      "correct": true,
+      "citation_correct": false
+    }
+  ]
+}
